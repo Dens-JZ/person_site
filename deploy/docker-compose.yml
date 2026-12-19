@@ -1,0 +1,54 @@
+name: person-site
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: person-site-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:?请在 .env 中设置 MYSQL_PASSWORD}
+      MYSQL_DATABASE: person_site
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # 低配服务器（≤2G 内存）瘦身参数，高配可酌情调大 innodb-buffer-pool-size
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --max_connections=50
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次启动自动执行建表脚本（仅当 mysql-data 卷为空时生效）
+      - ../server/sql/schema-mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  server:
+    build:
+      context: ../server
+      dockerfile: Dockerfile
+    container_name: person-site-server
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DB: person_site
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?请在 .env 中设置 JWT_SECRET}
+      UPLOAD_DIR: /data/upload
+    volumes:
+      - upload-data:/data/upload
+    ports:
+      # 只在本机回环暴露，公网流量统一走宿主机 Nginx 反向代理
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  mysql-data:
+  upload-data:

@@ -1,0 +1,24 @@
+# ===== 裸机部署：Spring Boot + systemd 托管 =====
+# 部署位置：/etc/systemd/system/person-site.service
+[Unit]
+Description=Person Site Spring Boot Server
+After=network.target mysql.service
+
+[Service]
+Type=simple
+# 建议创建专用运行用户，或改为你的实际 Linux 用户名
+User=root
+WorkingDirectory=/opt/person-site/server
+ExecStart=/usr/bin/java -Xms128m -Xmx320m -jar /opt/person-site/server/person-site-server-0.1.0.jar --spring.profiles.active=prod
+Environment=MYSQL_HOST=127.0.0.1
+Environment=MYSQL_PORT=3306
+Environment=MYSQL_DB=person_site
+Environment=MYSQL_USER=root
+Environment=MYSQL_PASSWORD=请替换为你的MySQL密码
+Environment=JWT_SECRET=请替换为64位随机字符串
+Environment=UPLOAD_DIR=/opt/person-site/upload
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

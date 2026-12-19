@@ -1,0 +1,30 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+*.zip
+*.tar.gz
+
+# 本地打包与发布归档（不纳入开源仓库）
+artifacts/
+_upload/
+release/
+
+# 运行时上传与日志
+server/upload/
+admin/upload/
+*.log
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE 与系统文件
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
