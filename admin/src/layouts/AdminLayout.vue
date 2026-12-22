@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { DataAnalysis, Document, Picture, Trophy, Briefcase, MagicStick, Setting, Back, Link, CollectionTag, User } from '@element-plus/icons-vue'
+import { DataAnalysis, Document, Picture, Trophy, Briefcase, MagicStick, Setting, Back, Link, CollectionTag, User, Guide } from '@element-plus/icons-vue'
 import { auth } from '@/api/client'
 import { siteUrl } from '@/utils/siteUrl'
 import { adminBrand, loadAdminBrand } from '@/stores/brand'
@@ -19,6 +19,7 @@ const menus = [
   { path: '/honors', label: '荣誉证书', icon: Trophy },
   { path: '/experiences', label: '经历管理', icon: Briefcase },
   { path: '/skills', label: '技能管理', icon: MagicStick },
+  { path: '/career', label: '规划', icon: Guide },
   { path: '/config', label: '站点配置', icon: Setting },
   { path: '/footer-links', label: '底部链接', icon: Link },
   { path: '/account', label: '账号设置', icon: User },

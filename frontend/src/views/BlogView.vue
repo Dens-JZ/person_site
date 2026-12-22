@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="section">
     <div class="page-container">
-      <PageHead title="技术博客" subtitle="记录踩过的坑与悟出的理" />
+      <PageHead title="博客" subtitle="记录踩过的坑与悟出的理" />
 
       <div class="filter-bar">
         <div class="cats">

@@ -108,3 +108,15 @@ CREATE TABLE IF NOT EXISTS upload_file (
     mime          VARCHAR(100),
     created_at    TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS career_map (
+    id          VARCHAR(64) PRIMARY KEY,
+    name        VARCHAR(120) NOT NULL,
+    icon        VARCHAR(32),
+    accent      VARCHAR(24) DEFAULT '#2563eb',
+    grand_badge TEXT,
+    root_json   CLOB,
+    sort_order  INT DEFAULT 0,
+    created_at  TIMESTAMP,
+    updated_at  TIMESTAMP
+);

@@ -10,8 +10,9 @@ const router = useRouter()
 const navs = [
   { path: '/', label: '首页' },
   { path: '/honor', label: '荣誉' },
+  { path: '/career', label: '规划' },
   { path: '/project', label: '项目' },
-  { path: '/blog', label: '技术博客' },
+  { path: '/blog', label: '博客' },
 ]
 
 const activePath = computed(() => {

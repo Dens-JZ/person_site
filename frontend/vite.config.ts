@@ -18,6 +18,8 @@ export default defineConfig({
       '/api': { target: 'http://localhost:8080', changeOrigin: true },
       // 上传文件（Logo / 头像 / 封面 / 正文图片）走后端静态服务
       '/upload': { target: 'http://localhost:8080', changeOrigin: true },
+      // 本地开发代理管理后台到同源 /admin/，与生产环境保持一致（共享 localStorage.site_token）
+      '/admin': { target: 'http://localhost:5174', changeOrigin: true, ws: true },
     },
   },
 })

@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
         <p class="hero-intro">{{ profile.intro }}</p>
         <div class="hero-actions">
           <router-link to="/project"><el-button type="primary" round size="large">查看我的项目</el-button></router-link>
-          <router-link to="/blog"><el-button round size="large" class="ghost-btn">技术博客</el-button></router-link>
+          <router-link to="/blog"><el-button round size="large" class="ghost-btn">博客</el-button></router-link>
         </div>
       </div>
       <div class="hero-wave">

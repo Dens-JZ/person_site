@@ -33,6 +33,7 @@ const router = createRouter({
         { path: 'honors', name: 'honors', component: () => import('@/views/HonorsView.vue'), meta: { title: '荣誉证书' } },
         { path: 'experiences', name: 'experiences', component: () => import('@/views/ExperiencesView.vue'), meta: { title: '经历管理' } },
         { path: 'skills', name: 'skills', component: () => import('@/views/SkillsView.vue'), meta: { title: '技能管理' } },
+        { path: 'career', name: 'career', component: () => import('@/views/CareerView.vue'), meta: { title: '规划' } },
         { path: 'config', name: 'config', component: () => import('@/views/ConfigView.vue'), meta: { title: '站点配置' } },
         { path: 'footer-links', name: 'footer-links', component: () => import('@/views/FooterLinksView.vue'), meta: { title: '底部链接' } },
         { path: 'account', name: 'account', component: () => import('@/views/AccountView.vue'), meta: { title: '账号设置' } },
